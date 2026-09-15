@@ -160,6 +160,19 @@ func TestEachRuleCatchesItsOwnDefect(t *testing.T) {
 		{"duplicate id", CodeDuplicateID, func(c *Catalog) { c.Areas[0].Lessons[1].ID = "les-1" }},
 		{"area with no test", CodeAreaNoAssessment, func(c *Catalog) { c.Areas[0].Assessment = nil }},
 		{"untitled area", CodeEmptyText, func(c *Catalog) { c.Areas[0].Title = "" }},
+		{"lesson explicitly marked draft", CodeDraftContent, func(c *Catalog) { c.Areas[0].Lessons[0].Draft = true }},
+		{"lesson body carries a TODO marker", CodeDraftContent, func(c *Catalog) {
+			c.Areas[0].Lessons[0].Body = "TODO: write the real teaching content here"
+		}},
+		{"question explicitly marked draft", CodeDraftContent, func(c *Catalog) {
+			c.Areas[0].Assessment.Questions[0].Draft = true
+		}},
+		{"question prompt carries a TODO marker", CodeDraftContent, func(c *Catalog) {
+			c.Areas[0].Assessment.Questions[0].Prompt = "TODO write a real prompt"
+		}},
+		{"lesson body restates its title", CodeLessonBodyRestatesTitle, func(c *Catalog) {
+			c.Areas[0].Lessons[0].Body = "The overhand."
+		}},
 	}
 
 	if len(cases) == 0 {
@@ -193,6 +206,43 @@ func TestFindingPathLocatesTheRow(t *testing.T) {
 		}
 	}
 	t.Fatalf("no %s finding: %v", CodeVideoNoRange, rep.Findings)
+}
+
+// --- CK026/CK027: draft markers and title-restating bodies ------------------
+//
+// §1.1 paired mutation, and the CONTROL arm here matters more than usual:
+// Lesson.Body's own doc comment forbids a length floor ("a body that is
+// genuinely short stays short"), so CK027 must not become one by accident.
+// This CONTROL is what proves it didn't.
+
+// CONTROL. A body that is short but says something DIFFERENT from the title
+// must validate clean — CK027 targets restating, not brevity.
+func TestShortLessonBodyThatDiffersFromTitleIsNotAFinding(t *testing.T) {
+	c := goodCatalog()
+	c.Areas[0].Lessons[0].Body = "Tie it, then pull all four ends snug."
+
+	rep := ValidateWith(c, chapters("ch1"))
+	if v := rep.Verdict(); v != 0 {
+		t.Fatalf("verdict = %d, want 0; findings: %v", v, rep.Findings)
+	}
+	if hasCode(rep, CodeLessonBodyRestatesTitle) {
+		t.Fatalf("%s fired on a short body that differs from the title", CodeLessonBodyRestatesTitle)
+	}
+}
+
+// CONTROL. hasDraftMarker matches the TODO convention as a whole word; a word
+// that merely contains the same letters must not trip it.
+func TestDraftMarkerDoesNotMatchSubstring(t *testing.T) {
+	c := goodCatalog()
+	c.Areas[0].Lessons[0].Body = "This lesson follows a fixed methodology throughout."
+
+	rep := ValidateWith(c, chapters("ch1"))
+	if v := rep.Verdict(); v != 0 {
+		t.Fatalf("verdict = %d, want 0; findings: %v", v, rep.Findings)
+	}
+	if hasCode(rep, CodeDraftContent) {
+		t.Fatalf("%s fired on %q, which contains no whole-word TODO marker", CodeDraftContent, c.Areas[0].Lessons[0].Body)
+	}
 }
 
 func hasCode(r Report, code string) bool {

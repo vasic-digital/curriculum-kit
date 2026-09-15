@@ -165,7 +165,14 @@ type Lesson struct {
 	// may adopt and this package may not impose. Validate therefore does not
 	// report an empty body; a consumer that requires one enforces it in its own
 	// gate, against its own content.
-	Body             string     `json:"body,omitempty"`
+	Body string `json:"body,omitempty"`
+	// Draft marks a lesson as explicitly not yet finished — a placeholder an
+	// author has flagged themselves, as distinct from a lesson that is merely
+	// short (Body's own comment already forbids treating short as wrong). It
+	// exists because the alternative is relying on an author to remember to
+	// delete a marker before publication, which is exactly the kind of
+	// determination Validate exists to make instead of a human's memory.
+	Draft            bool       `json:"draft,omitempty"`
 	Ord              int        `json:"ord"`
 	EstimatedMinutes int        `json:"estimatedMinutes,omitempty"`
 	Materials        []Material `json:"materials,omitempty"`
@@ -249,7 +256,11 @@ type Question struct {
 	// model answer is not a key. It is carried so a consumer can put it in
 	// front of a human, alongside the learner's own Response.Text.
 	Answer string `json:"answer,omitempty"`
-	Ord    int    `json:"ord"`
+	// Draft marks a question as explicitly not yet finished — an author's own
+	// flag, so it is excluded from publication by the same determination as a
+	// draft lesson (see Lesson.Draft) rather than relying on memory to delete it.
+	Draft bool `json:"draft,omitempty"`
+	Ord   int  `json:"ord"`
 }
 
 // Assessment is the end-of-area test.

@@ -3,6 +3,7 @@ package curriculum
 import (
 	"fmt"
 	"sort"
+	"strings"
 )
 
 // Severity separates "this catalog is wrong" from "this catalog could not be
@@ -114,9 +115,18 @@ const (
 	CodeNonPositivePoints  = "CK022"
 	CodeMissingAlt         = "CK023"
 	CodeUnknownChapter     = "CK024"
-	CodeChoiceHasAnswer    = "CK025"
-	CodeChaptersUnresolved = "CK900" // undetermined, not a finding
+	CodeChoiceHasAnswer         = "CK025"
+	CodeDraftContent            = "CK026" // explicit draft/placeholder marker on a lesson or question
+	CodeLessonBodyRestatesTitle = "CK027" // body carries no content beyond the title
+	CodeChaptersUnresolved      = "CK900" // undetermined, not a finding
 )
+
+// draftTODOMarker is the literal placeholder token authors use to flag
+// unfinished prose. It is matched case-insensitively as a whole word so that
+// legitimate content mentioning "todo" as prose (rare, but not this
+// package's call to forbid) is not the target — the marker is a convention,
+// not a banned substring; see hasDraftMarker.
+const draftTODOMarker = "TODO"
 
 // Validate checks a catalog with no external evidence. Every video anchor is
 // therefore UNDETERMINED; use ValidateWith to supply the chapter registry.
@@ -208,9 +218,44 @@ func (v *validator) lesson(a Area, l Lesson, path string) {
 		v.find(CodeLessonWrongArea, path,
 			fmt.Sprintf("lesson claims area %q but is filed under area %q", l.AreaID, a.ID))
 	}
+	if l.Draft || hasDraftMarker(l.Title) || hasDraftMarker(l.Body) {
+		v.find(CodeDraftContent, path,
+			"lesson carries an explicit draft/placeholder marker — an author's own flag, not a length judgment, so it is excluded from publication rather than left to be remembered")
+	}
+	// A body that, once normalised, says nothing the title didn't already say
+	// carries no content beyond restating it. This is deliberately NOT a
+	// length floor: Lesson.Body's own contract is that a genuinely short body
+	// is not a defect, so a short body that differs from its title must pass.
+	if l.Body != "" && normalizeForCompare(l.Body) == normalizeForCompare(l.Title) {
+		v.find(CodeLessonBodyRestatesTitle, path,
+			"lesson body carries no content beyond restating its title")
+	}
 	for i, m := range l.Materials {
 		v.material(m, fmt.Sprintf("%s.materials[%d]", path, i))
 	}
+}
+
+// hasDraftMarker reports whether s carries the literal TODO placeholder
+// convention authors use to flag unfinished prose. Matched as a whole word,
+// case-insensitively, so it targets the convention rather than any substring.
+func hasDraftMarker(s string) bool {
+	for _, field := range strings.FieldsFunc(s, func(r rune) bool {
+		return !('A' <= r && r <= 'Z' || 'a' <= r && r <= 'z' || '0' <= r && r <= '9')
+	}) {
+		if strings.EqualFold(field, draftTODOMarker) {
+			return true
+		}
+	}
+	return false
+}
+
+// normalizeForCompare collapses whitespace, case and trailing sentence
+// punctuation so two strings can be compared for saying "the same thing"
+// rather than being byte-identical.
+func normalizeForCompare(s string) string {
+	s = strings.ToLower(strings.TrimSpace(s))
+	s = strings.TrimRight(s, ".!? ")
+	return strings.Join(strings.Fields(s), " ")
 }
 
 func (v *validator) material(m Material, path string) {
@@ -299,6 +344,11 @@ func (v *validator) assessment(a Area, as Assessment, path string) {
 func (v *validator) question(q Question, path string) {
 	v.id(q.ID, path, "question")
 	v.text(q.Prompt, CodeEmptyText, path, "question prompt is empty")
+
+	if q.Draft || hasDraftMarker(q.Prompt) {
+		v.find(CodeDraftContent, path,
+			"question carries an explicit draft/placeholder marker — an author's own flag, not a length judgment, so it is excluded from publication rather than left to be remembered")
+	}
 
 	if q.Points <= 0 {
 		v.find(CodeNonPositivePoints, path,
