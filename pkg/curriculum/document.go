@@ -22,18 +22,33 @@ type Document struct {
 	// "the consumer did not tell us". Without it, an empty list and an absent
 	// list are the same JSON, and the first would silently become the second.
 	ChaptersDeclared bool `json:"chaptersDeclared,omitempty"`
+	// KnownSections is the consumer's document section registry, parallel to
+	// KnownChapters. When it is absent, every document location anchor is
+	// UNDETERMINED — see Options.KnownSections.
+	KnownSections []ID `json:"knownSections,omitempty"`
+	// SectionsDeclared distinguishes "the consumer has no document sections"
+	// from "the consumer did not tell us", exactly as ChaptersDeclared does.
+	SectionsDeclared bool `json:"sectionsDeclared,omitempty"`
 }
 
 // Options builds the validator options this document implies.
 func (d Document) Options() Options {
-	if !d.ChaptersDeclared && len(d.KnownChapters) == 0 {
-		return Options{}
+	var o Options
+	if d.ChaptersDeclared || len(d.KnownChapters) > 0 {
+		o.KnownChapters = idSet(d.KnownChapters)
 	}
-	set := map[ID]bool{}
-	for _, id := range d.KnownChapters {
+	if d.SectionsDeclared || len(d.KnownSections) > 0 {
+		o.KnownSections = idSet(d.KnownSections)
+	}
+	return o
+}
+
+func idSet(ids []ID) map[ID]bool {
+	set := make(map[ID]bool, len(ids))
+	for _, id := range ids {
 		set[id] = true
 	}
-	return Options{KnownChapters: set}
+	return set
 }
 
 // Validate checks the document's catalog with the document's own evidence.

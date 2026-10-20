@@ -1,7 +1,7 @@
 # curriculum-kit
 
-**Revision:** 2
-**Last modified:** 2026-09-08
+**Revision:** 3
+**Last modified:** 2026-10-20
 
 A project-not-aware content model and assessment mechanism for structured
 learning, in Go, with an empty dependency set.
@@ -118,8 +118,28 @@ one answer · `CK017` multi question with no answer · `CK018` free text carryin
 choices · `CK019` empty required text · `CK020` unknown question kind · `CK021`
 area with no assessment · `CK022` question worth nothing · `CK023` visual
 material with no alt text · `CK024` anchor into an unknown chapter · `CK025`
-choice question carrying a free-text model answer ·
-**`CK900`** chapter registry not supplied — *undetermined, not a finding*.
+choice question carrying a free-text model answer · `CK026` explicit draft
+marker · `CK027` lesson body restating its title ·
+`CK028` document material with a missing or incomplete location anchor ·
+`CK029` location anchor on a non-document material · `CK030` a material
+carrying both a video anchor and a location anchor · `CK031` location anchor
+into an unknown section ·
+**`CK900`** chapter registry not supplied and **`CK901`** section registry not
+supplied — *undetermined, not findings*.
+
+### `LocationAnchor`: the document-shaped citation
+
+A `document` material cites a place in a document section the way a `video`
+material cites a time range in a chapter. `Material.Location` is
+`{sectionId, locator, passageAnchor}`, field-for-field parallel to
+`VideoAnchor` (`chapterId` / range / `transcriptAnchor`); all three are opaque
+handles the consumer resolves, and a material carries at most one anchor kind.
+`MaterialKind` is unchanged. The section registry travels in a `Document` as
+`knownSections` + `sectionsDeclared`, exactly like `knownChapters` +
+`chaptersDeclared`; without it every location is `CK901` (undetermined).
+
+**Behaviour change for existing catalogs:** a `document` material that carried
+no location was valid before and is now a `CK028` finding.
 
 ### `explanation` and `answer` are two channels, not one
 

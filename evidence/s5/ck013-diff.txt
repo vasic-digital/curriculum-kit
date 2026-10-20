@@ -1,0 +1,85 @@
+32a33,88
+> === RUN   TestLocationAnchorWireShape
+> --- PASS: TestLocationAnchorWireShape (0.00s)
+> === RUN   TestMaterialKindVocabularyUnchanged
+> --- PASS: TestMaterialKindVocabularyUnchanged (0.00s)
+> === RUN   TestLocationAnchorComplete
+> --- PASS: TestLocationAnchorComplete (0.00s)
+> === RUN   TestValidDocumentLocationIsClean
+> --- PASS: TestValidDocumentLocationIsClean (0.00s)
+> === RUN   TestCK028DocumentWithoutCompleteLocation
+> === RUN   TestCK028DocumentWithoutCompleteLocation/nil_location
+> === RUN   TestCK028DocumentWithoutCompleteLocation/empty_section_id
+> === RUN   TestCK028DocumentWithoutCompleteLocation/empty_locator
+> === RUN   TestCK028DocumentWithoutCompleteLocation/empty_passage_anchor
+> === RUN   TestCK028DocumentWithoutCompleteLocation/zero-value_location
+> --- PASS: TestCK028DocumentWithoutCompleteLocation (0.00s)
+>     --- PASS: TestCK028DocumentWithoutCompleteLocation/nil_location (0.00s)
+>     --- PASS: TestCK028DocumentWithoutCompleteLocation/empty_section_id (0.00s)
+>     --- PASS: TestCK028DocumentWithoutCompleteLocation/empty_locator (0.00s)
+>     --- PASS: TestCK028DocumentWithoutCompleteLocation/empty_passage_anchor (0.00s)
+>     --- PASS: TestCK028DocumentWithoutCompleteLocation/zero-value_location (0.00s)
+> === RUN   TestCK029LocationOnNonDocument
+> === RUN   TestCK029LocationOnNonDocument/illustration
+> === RUN   TestCK029LocationOnNonDocument/diagram
+> === RUN   TestCK029LocationOnNonDocument/scheme
+> === RUN   TestCK029LocationOnNonDocument/graph
+> === RUN   TestCK029LocationOnNonDocument/video
+> --- PASS: TestCK029LocationOnNonDocument (0.00s)
+>     --- PASS: TestCK029LocationOnNonDocument/illustration (0.00s)
+>     --- PASS: TestCK029LocationOnNonDocument/diagram (0.00s)
+>     --- PASS: TestCK029LocationOnNonDocument/scheme (0.00s)
+>     --- PASS: TestCK029LocationOnNonDocument/graph (0.00s)
+>     --- PASS: TestCK029LocationOnNonDocument/video (0.00s)
+> === RUN   TestCK030DualAnchor
+> === RUN   TestCK030DualAnchor/document
+> === RUN   TestCK030DualAnchor/video
+> === RUN   TestCK030DualAnchor/diagram
+> --- PASS: TestCK030DualAnchor (0.00s)
+>     --- PASS: TestCK030DualAnchor/document (0.00s)
+>     --- PASS: TestCK030DualAnchor/video (0.00s)
+>     --- PASS: TestCK030DualAnchor/diagram (0.00s)
+> === RUN   TestCK031UnknownSection
+> --- PASS: TestCK031UnknownSection (0.00s)
+> === RUN   TestCK901NoSectionRegistryIsUndetermined
+> --- PASS: TestCK901NoSectionRegistryIsUndetermined (0.00s)
+> === RUN   TestEmptyDeclaredSectionRegistryRejectsEverySection
+> --- PASS: TestEmptyDeclaredSectionRegistryRejectsEverySection (0.00s)
+> === RUN   TestCK030FindingOutranksCK901
+> --- PASS: TestCK030FindingOutranksCK901 (0.00s)
+> === RUN   TestNoCrossKindRequirement
+> --- PASS: TestNoCrossKindRequirement (0.00s)
+> === RUN   TestCK013UnchangedAfterLocationAnchor
+> --- PASS: TestCK013UnchangedAfterLocationAnchor (0.00s)
+> === RUN   TestDocumentSectionsOptions
+> --- PASS: TestDocumentSectionsOptions (0.00s)
+> === RUN   TestDocumentDecodeLocation
+> --- PASS: TestDocumentDecodeLocation (0.00s)
+51a108,110
+> === RUN   TestEveryMutationFixtureIsCaught/document-incomplete-location.json
+> === RUN   TestEveryMutationFixtureIsCaught/document-no-location.json
+> === RUN   TestEveryMutationFixtureIsCaught/dual-anchor.json
+54a114
+> === RUN   TestEveryMutationFixtureIsCaught/location-on-non-document.json
+63a124
+> === RUN   TestEveryMutationFixtureIsCaught/sections-undeclared.json
+68a130
+> === RUN   TestEveryMutationFixtureIsCaught/unknown-section.json
+74c136
+< --- PASS: TestEveryMutationFixtureIsCaught (0.00s)
+---
+> --- PASS: TestEveryMutationFixtureIsCaught (0.01s)
+82a145,147
+>     --- PASS: TestEveryMutationFixtureIsCaught/document-incomplete-location.json (0.00s)
+>     --- PASS: TestEveryMutationFixtureIsCaught/document-no-location.json (0.00s)
+>     --- PASS: TestEveryMutationFixtureIsCaught/dual-anchor.json (0.00s)
+85a151
+>     --- PASS: TestEveryMutationFixtureIsCaught/location-on-non-document.json (0.00s)
+94a161
+>     --- PASS: TestEveryMutationFixtureIsCaught/sections-undeclared.json (0.00s)
+99a167
+>     --- PASS: TestEveryMutationFixtureIsCaught/unknown-section.json (0.00s)
+232c300
+< ok  	github.com/vasic-digital/curriculum-kit/pkg/curriculum	0.009s
+---
+> ok  	github.com/vasic-digital/curriculum-kit/pkg/curriculum	0.020s

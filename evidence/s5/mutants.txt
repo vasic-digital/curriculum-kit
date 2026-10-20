@@ -1,0 +1,5 @@
+mutant[CodeDocumentNoLocation disabled]: go-test failing top-level tests=2 ; prove-failure rc=1 ; 37 passed / 2 failed / 39 mutations
+mutant[CodeLocationOnNonDocument disabled]: go-test failing top-level tests=3 ; prove-failure rc=1 ; 38 passed / 1 failed / 39 mutations
+mutant[CodeDualAnchor disabled]: go-test failing top-level tests=2 ; prove-failure rc=1 ; 38 passed / 1 failed / 39 mutations
+mutant[CodeUnknownSection disabled]: go-test failing top-level tests=3 ; prove-failure rc=1 ; 38 passed / 1 failed / 39 mutations
+mutant[CodeSectionsUnresolved disabled]: go-test failing top-level tests=3 ; prove-failure rc=1 ; 38 passed / 1 failed / 39 mutations

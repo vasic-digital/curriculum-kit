@@ -87,7 +87,12 @@
                 "id": "mat-brake-checklist",
                 "kind": "document",
                 "title": "Adjustment checklist",
-                "uri": "materials/brakes/checklist.pdf"
+                "uri": "materials/brakes/checklist.pdf",
+                "location": {
+                  "sectionId": "section-brakes-checklist",
+                  "locator": "p. 1",
+                  "passageAnchor": "brakes-checklist-0001"
+                }
               }
             ]
           }
@@ -186,5 +191,7 @@
     ]
   },
   "chaptersDeclared": true,
-  "knownChapters": ["chapter-01", "chapter-02", "chapter-03"]
+  "knownChapters": ["chapter-01", "chapter-02", "chapter-03"],
+  "sectionsDeclared": true,
+  "knownSections": ["section-brakes-checklist"]
 }

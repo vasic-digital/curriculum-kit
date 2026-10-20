@@ -86,39 +86,51 @@ type Options struct {
 	// absence of evidence is reported as absence of evidence. If it is supplied,
 	// an anchor naming a chapter outside it is a real finding.
 	KnownChapters map[ID]bool
+
+	// KnownSections is the set of document section ids the CONSUMER can
+	// resolve, parallel to KnownChapters. If nil, every document material with
+	// a complete LocationAnchor produces an UNDETERMINED row (CodeSectionsUnresolved)
+	// rather than a silent pass; if supplied, an anchor naming a section outside
+	// it is a real finding (CodeUnknownSection).
+	KnownSections map[ID]bool
 }
 
 // Rule codes. Kept as constants so a consumer can suppress or test one by name
 // rather than by matching prose.
 const (
-	CodeEmptyCatalog       = "CK001" // the catalog holds no areas at all
-	CodeDuplicateID        = "CK002"
-	CodeAreaNoLessons      = "CK003"
-	CodeLessonWrongArea    = "CK004"
-	CodeAssessWrongArea    = "CK005"
-	CodeAssessNoRequired   = "CK006"
-	CodeRequiredNotInArea  = "CK007"
-	CodeAssessNoQuestions  = "CK008"
-	CodePassPercentRange   = "CK009"
-	CodeVideoNoRange       = "CK010"
-	CodeUnknownMaterial    = "CK011"
-	CodeMaterialNoURI      = "CK012"
-	CodeVideoOnNonVideo    = "CK013"
-	CodeTooFewChoices      = "CK014"
-	CodeCorrectNotAChoice  = "CK015"
-	CodeSingleNotOne       = "CK016"
-	CodeMultiNoCorrect     = "CK017"
-	CodeShortHasChoices    = "CK018"
-	CodeEmptyText          = "CK019"
-	CodeUnknownQuestion    = "CK020"
-	CodeAreaNoAssessment   = "CK021"
-	CodeNonPositivePoints  = "CK022"
-	CodeMissingAlt         = "CK023"
-	CodeUnknownChapter     = "CK024"
+	CodeEmptyCatalog            = "CK001" // the catalog holds no areas at all
+	CodeDuplicateID             = "CK002"
+	CodeAreaNoLessons           = "CK003"
+	CodeLessonWrongArea         = "CK004"
+	CodeAssessWrongArea         = "CK005"
+	CodeAssessNoRequired        = "CK006"
+	CodeRequiredNotInArea       = "CK007"
+	CodeAssessNoQuestions       = "CK008"
+	CodePassPercentRange        = "CK009"
+	CodeVideoNoRange            = "CK010"
+	CodeUnknownMaterial         = "CK011"
+	CodeMaterialNoURI           = "CK012"
+	CodeVideoOnNonVideo         = "CK013"
+	CodeTooFewChoices           = "CK014"
+	CodeCorrectNotAChoice       = "CK015"
+	CodeSingleNotOne            = "CK016"
+	CodeMultiNoCorrect          = "CK017"
+	CodeShortHasChoices         = "CK018"
+	CodeEmptyText               = "CK019"
+	CodeUnknownQuestion         = "CK020"
+	CodeAreaNoAssessment        = "CK021"
+	CodeNonPositivePoints       = "CK022"
+	CodeMissingAlt              = "CK023"
+	CodeUnknownChapter          = "CK024"
 	CodeChoiceHasAnswer         = "CK025"
 	CodeDraftContent            = "CK026" // explicit draft/placeholder marker on a lesson or question
 	CodeLessonBodyRestatesTitle = "CK027" // body carries no content beyond the title
+	CodeDocumentNoLocation      = "CK028" // document material with a missing or incomplete location anchor
+	CodeLocationOnNonDocument   = "CK029" // location anchor on a material that is not a document
+	CodeDualAnchor              = "CK030" // a material carrying both a video anchor and a location anchor
+	CodeUnknownSection          = "CK031" // location anchor names a section outside the supplied registry
 	CodeChaptersUnresolved      = "CK900" // undetermined, not a finding
+	CodeSectionsUnresolved      = "CK901" // undetermined, not a finding
 )
 
 // draftTODOMarker is the literal placeholder token authors use to flag
@@ -274,6 +286,14 @@ func (v *validator) material(m Material, path string) {
 			fmt.Sprintf("material of kind %q has no alt text — readers who cannot see it receive nothing", m.Kind))
 	}
 
+	// At most one citation mechanism per material (CK030), independent of kind.
+	if m.Video != nil && m.Location != nil {
+		v.find(CodeDualAnchor, path,
+			fmt.Sprintf("material of kind %q carries both a video anchor and a location anchor — a citation mechanism must be unambiguous", m.Kind))
+	}
+
+	v.location(m, path)
+
 	if m.Kind != KindVideo {
 		if m.Video != nil {
 			v.find(CodeVideoOnNonVideo, path,
@@ -307,6 +327,50 @@ func (v *validator) material(m Material, path string) {
 	case !v.opts.KnownChapters[an.ChapterID]:
 		v.find(CodeUnknownChapter, path,
 			fmt.Sprintf("video anchor names chapter %q, which is not in the supplied registry", an.ChapterID))
+	}
+}
+
+// location applies the document-anchor rules (CK028, CK029, CK031, CK901). It
+// is the document-shaped mirror of the video block in material(): a document
+// owes a complete anchor, nothing else may carry one, and the section it names
+// is checked against the consumer's registry when one was supplied.
+func (v *validator) location(m Material, path string) {
+	if m.Kind != KindDocument {
+		if m.Location != nil {
+			v.find(CodeLocationOnNonDocument, path,
+				fmt.Sprintf("material of kind %q carries a location anchor — only a %q material may", m.Kind, KindDocument))
+		}
+		return
+	}
+
+	// KindDocument from here down.
+	if m.Location == nil {
+		v.find(CodeDocumentNoLocation, path,
+			"document material has no location anchor — a consumer cannot open the section or highlight the passage without one")
+		return
+	}
+	an := *m.Location
+	if an.SectionID == "" {
+		v.find(CodeDocumentNoLocation, path, "location anchor names no section")
+	}
+	if an.Locator == "" {
+		v.find(CodeDocumentNoLocation, path, "location anchor has no locator — it names a section but not a place in it")
+	}
+	if an.PassageAnchor == "" {
+		v.find(CodeDocumentNoLocation, path, "location anchor has no passage anchor — nothing can be highlighted")
+	}
+	if an.SectionID == "" {
+		// An empty section id cannot be looked up; CK028 already reports it.
+		return
+	}
+
+	switch {
+	case v.opts.KnownSections == nil:
+		v.undet(CodeSectionsUnresolved, path,
+			fmt.Sprintf("no section registry was supplied, so whether section %q exists could not be determined — this is not a pass", an.SectionID))
+	case !v.opts.KnownSections[an.SectionID]:
+		v.find(CodeUnknownSection, path,
+			fmt.Sprintf("location anchor names section %q, which is not in the supplied registry", an.SectionID))
 	}
 }
 

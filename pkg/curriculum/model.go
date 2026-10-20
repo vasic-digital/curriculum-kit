@@ -97,6 +97,46 @@ func (v VideoAnchor) End() time.Duration { return time.Duration(v.EndMillis) * t
 // Validate rejects; callers should not reach it on a validated catalog.
 func (v VideoAnchor) Length() time.Duration { return v.End() - v.Start() }
 
+// LocationAnchor points at a place inside a SECTION of a document, and at the
+// passage which that place corresponds to. It is the document-shaped
+// counterpart of VideoAnchor: where a VideoAnchor says "this range of this
+// chapter", a LocationAnchor says "this locator in this section".
+//
+// It is field-for-field parallel to VideoAnchor on purpose, so a consumer that
+// already resolves a VideoAnchor's TranscriptAnchor resolves a PassageAnchor
+// through the SAME mechanism and gains no second one:
+//
+//	VideoAnchor.ChapterID        <-> LocationAnchor.SectionID
+//	VideoAnchor.StartMillis/End  <-> LocationAnchor.Locator
+//	VideoAnchor.TranscriptAnchor <-> LocationAnchor.PassageAnchor
+//
+// It carries no Start/End/Length helpers because it has no time dimension to
+// convert, and Locator is a string rather than a typed offset because a place
+// in a document is a page label, a chapter heading path or a fragment id, none
+// of which share a numeric type.
+//
+// This package never fetches or interprets any of the three fields; each is an
+// opaque handle the CONSUMER resolves against its own store.
+type LocationAnchor struct {
+	// SectionID identifies the document section in the CONSUMER's own catalogue
+	// of sections. This package does not model documents; it refers to them.
+	SectionID ID `json:"sectionId"`
+	// Locator says where inside the section, in whatever notation the consumer's
+	// section uses (a page label, a heading path, a fragment id). Required: a
+	// citation that names a section but no place in it cannot be highlighted.
+	Locator string `json:"locator"`
+	// PassageAnchor is an opaque handle the consumer resolves against its own
+	// passage store so a reader can be scrolled to, and shown, the passage.
+	PassageAnchor string `json:"passageAnchor"`
+}
+
+// Complete reports whether all three fields are populated. A LocationAnchor
+// with an empty field cannot be resolved, so CodeDocumentNoLocation treats it
+// exactly like a missing one.
+func (l LocationAnchor) Complete() bool {
+	return l.SectionID != "" && l.Locator != "" && l.PassageAnchor != ""
+}
+
 // Material is one thing attached to a lesson.
 type Material struct {
 	ID   ID           `json:"id"`
@@ -115,6 +155,10 @@ type Material struct {
 	Alt string `json:"alt,omitempty"`
 	// Video is set for, and only for, KindVideo.
 	Video *VideoAnchor `json:"video,omitempty"`
+	// Location is set for, and only for, KindDocument. It is the document-shaped
+	// citation, parallel to Video; MaterialKind is unchanged and a material
+	// carries at most one of the two.
+	Location *LocationAnchor `json:"location,omitempty"`
 }
 
 // IsVisual reports whether this kind renders as an image a reader may not be

@@ -1,0 +1,2 @@
+	github.com/vasic-digital/curriculum-kit/cmd/curriculum-validate		coverage: 0.0% of statements
+ok  	github.com/vasic-digital/curriculum-kit/pkg/curriculum	1.082s	coverage: 95.1% of statements

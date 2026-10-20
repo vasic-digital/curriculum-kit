@@ -1,0 +1,300 @@
+=== RUN   TestAssessmentIsLockedUntilEveryRequiredLessonIsComplete
+--- PASS: TestAssessmentIsLockedUntilEveryRequiredLessonIsComplete (0.00s)
+=== RUN   TestInProgressDoesNotOpenTheGate
+--- PASS: TestInProgressDoesNotOpenTheGate (0.00s)
+=== RUN   TestSubmitRefusesWhenLocked
+--- PASS: TestSubmitRefusesWhenLocked (0.00s)
+=== RUN   TestLockedSubmitReturnsNoResult
+--- PASS: TestLockedSubmitReturnsNoResult (0.00s)
+=== RUN   TestAreaWithNoAssessmentIsAnError
+--- PASS: TestAreaWithNoAssessmentIsAnError (0.00s)
+=== RUN   TestEmptyGateDoesNotOpen
+--- PASS: TestEmptyGateDoesNotOpen (0.00s)
+=== RUN   TestGradingScoresAndPasses
+--- PASS: TestGradingScoresAndPasses (0.00s)
+=== RUN   TestPartialCreditAndThreshold
+--- PASS: TestPartialCreditAndThreshold (0.00s)
+=== RUN   TestMultiRequiresTheExactSet
+--- PASS: TestMultiRequiresTheExactSet (0.00s)
+=== RUN   TestDuplicateChoiceIdsInAResponseAreNormalised
+--- PASS: TestDuplicateChoiceIdsInAResponseAreNormalised (0.00s)
+=== RUN   TestUnknownAndDuplicateResponsesAreRejected
+--- PASS: TestUnknownAndDuplicateResponsesAreRejected (0.00s)
+=== RUN   TestFreeTextIsExcludedFromTheMarkedScopeAndReportedAsUnmarked
+--- PASS: TestFreeTextIsExcludedFromTheMarkedScopeAndReportedAsUnmarked (0.00s)
+=== RUN   TestAPaperWithNothingMarkableCanNeverPass
+--- PASS: TestAPaperWithNothingMarkableCanNeverPass (0.00s)
+=== RUN   TestAnEmptyAssessmentCanNeverPass
+--- PASS: TestAnEmptyAssessmentCanNeverPass (0.00s)
+=== RUN   TestResultCarriesWhatALearnerCanActOn
+--- PASS: TestResultCarriesWhatALearnerCanActOn (0.00s)
+=== RUN   TestGradeDoesNotTouchProgress
+--- PASS: TestGradeDoesNotTouchProgress (0.00s)
+=== RUN   TestLocationAnchorWireShape
+--- PASS: TestLocationAnchorWireShape (0.00s)
+=== RUN   TestMaterialKindVocabularyUnchanged
+--- PASS: TestMaterialKindVocabularyUnchanged (0.00s)
+=== RUN   TestLocationAnchorComplete
+--- PASS: TestLocationAnchorComplete (0.00s)
+=== RUN   TestValidDocumentLocationIsClean
+--- PASS: TestValidDocumentLocationIsClean (0.00s)
+=== RUN   TestCK028DocumentWithoutCompleteLocation
+=== RUN   TestCK028DocumentWithoutCompleteLocation/nil_location
+=== RUN   TestCK028DocumentWithoutCompleteLocation/empty_section_id
+=== RUN   TestCK028DocumentWithoutCompleteLocation/empty_locator
+=== RUN   TestCK028DocumentWithoutCompleteLocation/empty_passage_anchor
+=== RUN   TestCK028DocumentWithoutCompleteLocation/zero-value_location
+--- PASS: TestCK028DocumentWithoutCompleteLocation (0.00s)
+    --- PASS: TestCK028DocumentWithoutCompleteLocation/nil_location (0.00s)
+    --- PASS: TestCK028DocumentWithoutCompleteLocation/empty_section_id (0.00s)
+    --- PASS: TestCK028DocumentWithoutCompleteLocation/empty_locator (0.00s)
+    --- PASS: TestCK028DocumentWithoutCompleteLocation/empty_passage_anchor (0.00s)
+    --- PASS: TestCK028DocumentWithoutCompleteLocation/zero-value_location (0.00s)
+=== RUN   TestCK029LocationOnNonDocument
+=== RUN   TestCK029LocationOnNonDocument/illustration
+=== RUN   TestCK029LocationOnNonDocument/diagram
+=== RUN   TestCK029LocationOnNonDocument/scheme
+=== RUN   TestCK029LocationOnNonDocument/graph
+=== RUN   TestCK029LocationOnNonDocument/video
+--- PASS: TestCK029LocationOnNonDocument (0.00s)
+    --- PASS: TestCK029LocationOnNonDocument/illustration (0.00s)
+    --- PASS: TestCK029LocationOnNonDocument/diagram (0.00s)
+    --- PASS: TestCK029LocationOnNonDocument/scheme (0.00s)
+    --- PASS: TestCK029LocationOnNonDocument/graph (0.00s)
+    --- PASS: TestCK029LocationOnNonDocument/video (0.00s)
+=== RUN   TestCK030DualAnchor
+=== RUN   TestCK030DualAnchor/document
+=== RUN   TestCK030DualAnchor/video
+=== RUN   TestCK030DualAnchor/diagram
+--- PASS: TestCK030DualAnchor (0.00s)
+    --- PASS: TestCK030DualAnchor/document (0.00s)
+    --- PASS: TestCK030DualAnchor/video (0.00s)
+    --- PASS: TestCK030DualAnchor/diagram (0.00s)
+=== RUN   TestCK031UnknownSection
+--- PASS: TestCK031UnknownSection (0.00s)
+=== RUN   TestCK901NoSectionRegistryIsUndetermined
+--- PASS: TestCK901NoSectionRegistryIsUndetermined (0.00s)
+=== RUN   TestEmptyDeclaredSectionRegistryRejectsEverySection
+--- PASS: TestEmptyDeclaredSectionRegistryRejectsEverySection (0.00s)
+=== RUN   TestCK030FindingOutranksCK901
+--- PASS: TestCK030FindingOutranksCK901 (0.00s)
+=== RUN   TestNoCrossKindRequirement
+--- PASS: TestNoCrossKindRequirement (0.00s)
+=== RUN   TestCK013UnchangedAfterLocationAnchor
+--- PASS: TestCK013UnchangedAfterLocationAnchor (0.00s)
+=== RUN   TestDocumentSectionsOptions
+--- PASS: TestDocumentSectionsOptions (0.00s)
+=== RUN   TestDocumentDecodeLocation
+--- PASS: TestDocumentDecodeLocation (0.00s)
+=== RUN   TestNoDependencies
+--- PASS: TestNoDependencies (0.00s)
+=== RUN   TestNoConsumerShapedVocabulary
+--- PASS: TestNoConsumerShapedVocabulary (0.00s)
+=== RUN   TestShippedGoodFixturesValidateClean
+=== RUN   TestShippedGoodFixturesValidateClean/bicycle-maintenance.json
+=== RUN   TestShippedGoodFixturesValidateClean/minimal.json
+--- PASS: TestShippedGoodFixturesValidateClean (0.00s)
+    --- PASS: TestShippedGoodFixturesValidateClean/bicycle-maintenance.json (0.00s)
+    --- PASS: TestShippedGoodFixturesValidateClean/minimal.json (0.00s)
+=== RUN   TestEveryMutationFixtureIsCaught
+=== RUN   TestEveryMutationFixtureIsCaught/area-no-assessment.json
+=== RUN   TestEveryMutationFixtureIsCaught/area-no-lessons.json
+=== RUN   TestEveryMutationFixtureIsCaught/assessment-no-questions.json
+=== RUN   TestEveryMutationFixtureIsCaught/assessment-no-required.json
+=== RUN   TestEveryMutationFixtureIsCaught/chapters-undeclared.json
+=== RUN   TestEveryMutationFixtureIsCaught/choice-question-one.json
+=== RUN   TestEveryMutationFixtureIsCaught/choice-with-model-answer.json
+=== RUN   TestEveryMutationFixtureIsCaught/correct-not-a-choice.json
+=== RUN   TestEveryMutationFixtureIsCaught/document-incomplete-location.json
+=== RUN   TestEveryMutationFixtureIsCaught/document-no-location.json
+=== RUN   TestEveryMutationFixtureIsCaught/dual-anchor.json
+=== RUN   TestEveryMutationFixtureIsCaught/duplicate-id.json
+=== RUN   TestEveryMutationFixtureIsCaught/empty-catalog.json
+=== RUN   TestEveryMutationFixtureIsCaught/lesson-wrong-area.json
+=== RUN   TestEveryMutationFixtureIsCaught/location-on-non-document.json
+=== RUN   TestEveryMutationFixtureIsCaught/malformed-json.json
+=== RUN   TestEveryMutationFixtureIsCaught/material-kind-unknown.json
+=== RUN   TestEveryMutationFixtureIsCaught/material-no-uri.json
+=== RUN   TestEveryMutationFixtureIsCaught/multi-no-correct.json
+=== RUN   TestEveryMutationFixtureIsCaught/pass-percent-over.json
+=== RUN   TestEveryMutationFixtureIsCaught/pass-percent-zero.json
+=== RUN   TestEveryMutationFixtureIsCaught/question-kind-unknown.json
+=== RUN   TestEveryMutationFixtureIsCaught/question-zero-points.json
+=== RUN   TestEveryMutationFixtureIsCaught/required-not-in-area.json
+=== RUN   TestEveryMutationFixtureIsCaught/sections-undeclared.json
+=== RUN   TestEveryMutationFixtureIsCaught/short-with-choices.json
+=== RUN   TestEveryMutationFixtureIsCaught/single-no-correct.json
+=== RUN   TestEveryMutationFixtureIsCaught/single-two-correct.json
+=== RUN   TestEveryMutationFixtureIsCaught/unknown-chapter.json
+=== RUN   TestEveryMutationFixtureIsCaught/unknown-field.json
+=== RUN   TestEveryMutationFixtureIsCaught/unknown-section.json
+=== RUN   TestEveryMutationFixtureIsCaught/video-backwards.json
+=== RUN   TestEveryMutationFixtureIsCaught/video-no-anchor.json
+=== RUN   TestEveryMutationFixtureIsCaught/video-no-chapter.json
+=== RUN   TestEveryMutationFixtureIsCaught/video-on-non-video.json
+=== RUN   TestEveryMutationFixtureIsCaught/video-zero-length.json
+--- PASS: TestEveryMutationFixtureIsCaught (0.01s)
+    --- PASS: TestEveryMutationFixtureIsCaught/area-no-assessment.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/area-no-lessons.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/assessment-no-questions.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/assessment-no-required.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/chapters-undeclared.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/choice-question-one.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/choice-with-model-answer.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/correct-not-a-choice.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/document-incomplete-location.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/document-no-location.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/dual-anchor.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/duplicate-id.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/empty-catalog.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/lesson-wrong-area.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/location-on-non-document.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/malformed-json.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/material-kind-unknown.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/material-no-uri.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/multi-no-correct.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/pass-percent-over.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/pass-percent-zero.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/question-kind-unknown.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/question-zero-points.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/required-not-in-area.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/sections-undeclared.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/short-with-choices.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/single-no-correct.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/single-two-correct.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/unknown-chapter.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/unknown-field.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/unknown-section.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/video-backwards.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/video-no-anchor.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/video-no-chapter.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/video-on-non-video.json (0.00s)
+    --- PASS: TestEveryMutationFixtureIsCaught/video-zero-length.json (0.00s)
+=== RUN   TestDecodeRejectsUnknownFields
+--- PASS: TestDecodeRejectsUnknownFields (0.00s)
+=== RUN   TestDeclaredButEmptyChapterListIsEvidence
+--- PASS: TestDeclaredButEmptyChapterListIsEvidence (0.00s)
+=== RUN   TestQuestionWireFormNamesAnswersByID
+--- PASS: TestQuestionWireFormNamesAnswersByID (0.00s)
+=== RUN   TestVideoAnchorTypedAccessors
+--- PASS: TestVideoAnchorTypedAccessors (0.00s)
+=== RUN   TestVideoAnchorWireFormIsMilliseconds
+--- PASS: TestVideoAnchorWireFormIsMilliseconds (0.00s)
+=== RUN   TestLessonBodyIsCarriedAndIsDistinctFromSummary
+--- PASS: TestLessonBodyIsCarriedAndIsDistinctFromSummary (0.00s)
+=== RUN   TestValidateDoesNotRequireALessonBody
+--- PASS: TestValidateDoesNotRequireALessonBody (0.00s)
+=== RUN   TestZeroProgressReadsAsNotStarted
+--- PASS: TestZeroProgressReadsAsNotStarted (0.00s)
+=== RUN   TestUnknownLessonStateIsRejected
+--- PASS: TestUnknownLessonStateIsRejected (0.00s)
+=== RUN   TestEmptyLessonIDIsRejected
+--- PASS: TestEmptyLessonIDIsRejected (0.00s)
+=== RUN   TestProgressRoundTripsThroughJSON
+--- PASS: TestProgressRoundTripsThroughJSON (0.00s)
+=== RUN   TestProgressPersistsToAFileAndBack
+--- PASS: TestProgressPersistsToAFileAndBack (0.00s)
+=== RUN   TestBestAttemptRanksOnTheMarkedScope
+--- PASS: TestBestAttemptRanksOnTheMarkedScope (0.00s)
+=== RUN   TestBestAttemptSkipsAttemptsWithNoMarkedReading
+--- PASS: TestBestAttemptSkipsAttemptsWithNoMarkedReading (0.00s)
+=== RUN   TestCloneDoesNotShareState
+--- PASS: TestCloneDoesNotShareState (0.00s)
+=== RUN   TestCompletionTallies
+--- PASS: TestCompletionTallies (0.00s)
+=== RUN   TestCompletionOfAnEmptyAreaIsZeroNotOneHundred
+--- PASS: TestCompletionOfAnEmptyAreaIsZeroNotOneHundred (0.00s)
+=== RUN   TestGoodCatalogValidatesClean
+--- PASS: TestGoodCatalogValidatesClean (0.00s)
+=== RUN   TestEmptyCatalogIsNotAPass
+--- PASS: TestEmptyCatalogIsNotAPass (0.00s)
+=== RUN   TestZeroValueCatalogIsNotAPass
+--- PASS: TestZeroValueCatalogIsNotAPass (0.00s)
+=== RUN   TestMissingChapterRegistryIsUndeterminedNotAPass
+--- PASS: TestMissingChapterRegistryIsUndeterminedNotAPass (0.00s)
+=== RUN   TestFindingOutranksUndetermined
+--- PASS: TestFindingOutranksUndetermined (0.00s)
+=== RUN   TestUnknownChapterIsAFindingWhenTheRegistryIsSupplied
+--- PASS: TestUnknownChapterIsAFindingWhenTheRegistryIsSupplied (0.00s)
+=== RUN   TestEachRuleCatchesItsOwnDefect
+=== RUN   TestEachRuleCatchesItsOwnDefect/area_with_no_lessons
+=== RUN   TestEachRuleCatchesItsOwnDefect/lesson_filed_under_a_missing_area
+=== RUN   TestEachRuleCatchesItsOwnDefect/assessment_filed_under_a_missing_area
+=== RUN   TestEachRuleCatchesItsOwnDefect/test_gated_on_nothing
+=== RUN   TestEachRuleCatchesItsOwnDefect/gate_names_a_foreign_lesson
+=== RUN   TestEachRuleCatchesItsOwnDefect/test_with_no_questions
+=== RUN   TestEachRuleCatchesItsOwnDefect/threshold_of_zero
+=== RUN   TestEachRuleCatchesItsOwnDefect/threshold_above_100
+=== RUN   TestEachRuleCatchesItsOwnDefect/video_material_with_no_anchor
+=== RUN   TestEachRuleCatchesItsOwnDefect/anchor_of_zero_length
+=== RUN   TestEachRuleCatchesItsOwnDefect/anchor_that_runs_backwards
+=== RUN   TestEachRuleCatchesItsOwnDefect/anchor_with_no_chapter
+=== RUN   TestEachRuleCatchesItsOwnDefect/unknown_material_kind
+=== RUN   TestEachRuleCatchesItsOwnDefect/material_with_no_uri
+=== RUN   TestEachRuleCatchesItsOwnDefect/visual_material_with_no_alt
+=== RUN   TestEachRuleCatchesItsOwnDefect/video_anchor_on_a_diagram
+=== RUN   TestEachRuleCatchesItsOwnDefect/choice_question_with_one_choice
+=== RUN   TestEachRuleCatchesItsOwnDefect/answer_that_is_not_a_choice
+=== RUN   TestEachRuleCatchesItsOwnDefect/single-answer_question_with_two_answers
+=== RUN   TestEachRuleCatchesItsOwnDefect/multi_question_with_no_answer
+=== RUN   TestEachRuleCatchesItsOwnDefect/free_text_carrying_choices
+=== RUN   TestEachRuleCatchesItsOwnDefect/unknown_question_kind
+=== RUN   TestEachRuleCatchesItsOwnDefect/question_worth_nothing
+=== RUN   TestEachRuleCatchesItsOwnDefect/duplicate_id
+=== RUN   TestEachRuleCatchesItsOwnDefect/area_with_no_test
+=== RUN   TestEachRuleCatchesItsOwnDefect/untitled_area
+=== RUN   TestEachRuleCatchesItsOwnDefect/lesson_explicitly_marked_draft
+=== RUN   TestEachRuleCatchesItsOwnDefect/lesson_body_carries_a_TODO_marker
+=== RUN   TestEachRuleCatchesItsOwnDefect/question_explicitly_marked_draft
+=== RUN   TestEachRuleCatchesItsOwnDefect/question_prompt_carries_a_TODO_marker
+=== RUN   TestEachRuleCatchesItsOwnDefect/lesson_body_restates_its_title
+--- PASS: TestEachRuleCatchesItsOwnDefect (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/area_with_no_lessons (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/lesson_filed_under_a_missing_area (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/assessment_filed_under_a_missing_area (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/test_gated_on_nothing (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/gate_names_a_foreign_lesson (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/test_with_no_questions (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/threshold_of_zero (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/threshold_above_100 (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/video_material_with_no_anchor (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/anchor_of_zero_length (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/anchor_that_runs_backwards (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/anchor_with_no_chapter (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/unknown_material_kind (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/material_with_no_uri (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/visual_material_with_no_alt (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/video_anchor_on_a_diagram (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/choice_question_with_one_choice (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/answer_that_is_not_a_choice (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/single-answer_question_with_two_answers (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/multi_question_with_no_answer (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/free_text_carrying_choices (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/unknown_question_kind (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/question_worth_nothing (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/duplicate_id (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/area_with_no_test (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/untitled_area (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/lesson_explicitly_marked_draft (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/lesson_body_carries_a_TODO_marker (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/question_explicitly_marked_draft (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/question_prompt_carries_a_TODO_marker (0.00s)
+    --- PASS: TestEachRuleCatchesItsOwnDefect/lesson_body_restates_its_title (0.00s)
+=== RUN   TestFindingPathLocatesTheRow
+--- PASS: TestFindingPathLocatesTheRow (0.00s)
+=== RUN   TestShortLessonBodyThatDiffersFromTitleIsNotAFinding
+--- PASS: TestShortLessonBodyThatDiffersFromTitleIsNotAFinding (0.00s)
+=== RUN   TestDraftMarkerDoesNotMatchSubstring
+--- PASS: TestDraftMarkerDoesNotMatchSubstring (0.00s)
+=== RUN   TestShortQuestionMayCarryAModelAnswer
+--- PASS: TestShortQuestionMayCarryAModelAnswer (0.00s)
+=== RUN   TestChoiceQuestionCarryingAModelAnswerIsAFinding
+=== RUN   TestChoiceQuestionCarryingAModelAnswerIsAFinding/single
+=== RUN   TestChoiceQuestionCarryingAModelAnswerIsAFinding/multi
+--- PASS: TestChoiceQuestionCarryingAModelAnswerIsAFinding (0.00s)
+    --- PASS: TestChoiceQuestionCarryingAModelAnswerIsAFinding/single (0.00s)
+    --- PASS: TestChoiceQuestionCarryingAModelAnswerIsAFinding/multi (0.00s)
+=== RUN   TestGradeCarriesTheModelAnswerIntoTheOutcome
+--- PASS: TestGradeCarriesTheModelAnswerIntoTheOutcome (0.00s)
+PASS
+ok  	github.com/vasic-digital/curriculum-kit/pkg/curriculum	0.020s

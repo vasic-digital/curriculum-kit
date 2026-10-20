@@ -1,0 +1,34 @@
+[
+  {
+    "check": "T001 baseline captured (go test -v, 165 lines of RUN/PASS, rc 0; verify-curriculum rc 0; prove-failure 33/33)",
+    "expected": "rc 0",
+    "observed": "rc 0",
+    "rc": 0,
+    "artefact": "ck013-before.txt",
+    "sha256": "d44ead66b361a65276732e7e204799d41a2e6b90f948062fa9005d8ffd96768c"
+  },
+  {
+    "check": "T014 CK013 no-regression: every before-line present after; CK013 subtest lines identical; 68 new lines only",
+    "expected": "0 missing",
+    "observed": "0 missing, 68 added",
+    "rc": 0,
+    "artefact": "ck013-after.txt",
+    "sha256": "5ebe716b75bc286205ca01426ab89ce1835eb90161a97aa33993b3c7c67fe1fd"
+  },
+  {
+    "check": "mutants: disabling each of CK028/CK029/CK030/CK031/CK901 is caught by go test and by --prove-failure",
+    "expected": "5/5 caught",
+    "observed": "5/5 caught",
+    "rc": 0,
+    "artefact": "mutants.txt",
+    "sha256": "ddc8c6e1c5c4f6531d5894de98bf2ce24b4d267fd17132a018e723151a6cb6f5"
+  },
+  {
+    "check": "go vet + go test -race -cover ./...",
+    "expected": "pass, >=85%",
+    "observed": "ok, 95.1%",
+    "rc": 0,
+    "artefact": "race-cover.txt",
+    "sha256": "320f60525d9ee725d68aea49d70bfbb4b16238b744815be45e67837003561dc3"
+  }
+]

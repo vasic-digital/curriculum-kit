@@ -1,0 +1,42 @@
+--- FAIL: TestCK028DocumentWithoutCompleteLocation (0.00s)
+    --- FAIL: TestCK028DocumentWithoutCompleteLocation/nil_location (0.00s)
+        location_test.go:120: verdict 0, want 1 with CK028; []
+    --- FAIL: TestCK028DocumentWithoutCompleteLocation/empty_section_id (0.00s)
+        location_test.go:120: verdict 0, want 1 with CK028; []
+    --- FAIL: TestCK028DocumentWithoutCompleteLocation/empty_locator (0.00s)
+        location_test.go:120: verdict 0, want 1 with CK028; []
+    --- FAIL: TestCK028DocumentWithoutCompleteLocation/empty_passage_anchor (0.00s)
+        location_test.go:120: verdict 0, want 1 with CK028; []
+    --- FAIL: TestCK028DocumentWithoutCompleteLocation/zero-value_location (0.00s)
+        location_test.go:120: verdict 0, want 1 with CK028; []
+--- FAIL: TestCK029LocationOnNonDocument (0.00s)
+    --- FAIL: TestCK029LocationOnNonDocument/illustration (0.00s)
+        location_test.go:145: verdict 0, want 1 with CK029; []
+    --- FAIL: TestCK029LocationOnNonDocument/diagram (0.00s)
+        location_test.go:145: verdict 0, want 1 with CK029; []
+    --- FAIL: TestCK029LocationOnNonDocument/scheme (0.00s)
+        location_test.go:145: verdict 0, want 1 with CK029; []
+    --- FAIL: TestCK029LocationOnNonDocument/graph (0.00s)
+        location_test.go:145: verdict 0, want 1 with CK029; []
+    --- FAIL: TestCK029LocationOnNonDocument/video (0.00s)
+        location_test.go:145: verdict 0, want 1 with CK029; []
+--- FAIL: TestCK030DualAnchor (0.00s)
+    --- FAIL: TestCK030DualAnchor/document (0.00s)
+        location_test.go:175: no CK030 in [finding CK013 areas[0].lessons[1].materials[0] — material of kind "document" carries a video anchor]
+    --- FAIL: TestCK030DualAnchor/video (0.00s)
+        location_test.go:162: verdict 0, want 1
+    --- FAIL: TestCK030DualAnchor/diagram (0.00s)
+        location_test.go:175: no CK030 in [finding CK013 areas[0].lessons[1].materials[0] — material of kind "diagram" carries a video anchor]
+--- FAIL: TestCK031UnknownSection (0.00s)
+    location_test.go:187: verdict 0, want 1 with CK031; []
+--- FAIL: TestCK901NoSectionRegistryIsUndetermined (0.00s)
+    location_test.go:198: verdict 0, want 2; []
+--- FAIL: TestEmptyDeclaredSectionRegistryRejectsEverySection (0.00s)
+    location_test.go:220: verdict 0; []
+--- FAIL: TestCK030FindingOutranksCK901 (0.00s)
+    location_test.go:230: expected an undetermined row
+--- FAIL: TestDocumentSectionsOptions (0.00s)
+    location_test.go:284: declared-empty must be non-nil empty: map[curriculum.ID]bool(nil)
+FAIL
+FAIL	github.com/vasic-digital/curriculum-kit/pkg/curriculum	0.013s
+FAIL
